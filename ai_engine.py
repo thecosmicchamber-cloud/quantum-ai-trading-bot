@@ -294,15 +294,17 @@ async def background_scanner():
                         alert_key = f"{sym}_{res['signal']}_{now_gmt.strftime('%Y%m%d_%H')}"
                         if LAST_ALERT_KEY.get(sym) != alert_key:
                             LAST_ALERT_KEY[sym] = alert_key
-                                                        msg = (
+                                                                               if LAST_ALERT_KEY.get(sym) != alert_key:
+                            LAST_ALERT_KEY[sym] = alert_key
+                            msg = (
                                 f"🤖 *QUANTUM AI ALERT — {res['label']}*\n"
                                 f"• Signal: *{res['signal']}* ({res['confidence']}% Ensemble)\n"
                                 f"• Ref Price: `{res['price']}` | ATR: `{res['atr']}`\n"
                                 f"• SL Dist: `{res['sl_distance']} pts` | TP Dist: `{res['tp_distance']} pts`\n"
                                 f"• Walk-Forward Acc: `{res['oos_accuracy']}%`"
                             )
-
                             send_telegram_alert(msg)
+
         except Exception:
             print("Background scan error:", traceback.format_exc())
         await asyncio.sleep(300)
