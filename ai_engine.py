@@ -114,11 +114,13 @@ def get_session_status(pair_key: str):
         return {"is_open": True, "is_prime": False, "label": "Overnight Asian Crypto Session", "time_gmt": now.strftime("%H:%M GMT")}
 
 
-df.dropna(subset=["Open", "High", "Low", "Close"]).copy()
+    df = df.dropna(subset=["Open", "High", "Low", "Close"]).copy()
     if df.index.tz is None:
         df.index = df.index.tz_localize("UTC").tz_convert("GMT")
     else:
-        df.index = ddef download_clean(ticker: str, interval: str = "15m", period: str = "45d") -> pd.DataFrame:
+        df.index = df.index.tz_convert("GMT")
+    return df
+
     df = yf.download(ticker, interval=interval, period=period, progress=False, auto_adjust=False)
     if df is None or df.empty:
         return pd.DataFrame()
